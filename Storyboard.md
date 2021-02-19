@@ -1,4 +1,8 @@
-Home Page
+![](https://cdn.discordapp.com/attachments/812162814835032067/812163271162986536/c1.PNG)
+
+
+
+Landing Page
 
 ![](https://cdn.discordapp.com/attachments/812167291982053406/812167383912546324/page1.PNG)
 
@@ -9,6 +13,10 @@ Sign in Page
 Login page
 
 ![](https://cdn.discordapp.com/attachments/812167291982053406/812168131132915742/page3.PNG)
+
+
+
+![](https://cdn.discordapp.com/attachments/812163608582160404/812166167757979658/c2.PNG)
 
 Homepage
 
