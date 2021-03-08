@@ -1,10 +1,10 @@
 # REST API Endpoints
 Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistribution/blob/master/project.org](https://github.com/abramhindle/CMPUT404-project-socialdistribution/blob/master/project.org) which is licensed under the [CC-BY-SA 4.0](http://creativecommons.org/licenses/by-sa/4.0/deed.en_US)
-** Author
-    - URL: /author/{AUTHOR_ID}/
-      - GET: retrieve their profile
-      - POST: update profile
-    - Example json Format:
+## Author
+* URL: /author/{AUTHOR_ID}/
+  * GET: retrieve their profile
+  * POST: update profile
+* Example json Format:
 ```
       {
           "type":"author",
@@ -20,14 +20,14 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
           "github": "http://github.com/laracroft"
       }
 ```
-** Followers
-    - URL: /author/{AUTHOR_ID}/followers/
-      - GET: get a list of authors who are their followers
-    - URL: https://socialdistributionproject.herokuapp.com/author/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}
-      - DELETE: remove a follower
-      - PUT: Add a follower (must be authenticated)
-      - GET check if follower
-    - Example: GET https://socialdistributionproject.herokuapp.com/author/{AUTHOR_ID}/followers
+## Followers
+* URL: /author/{AUTHOR_ID}/followers/
+  * GET: get a list of authors who are their followers
+* URL: https://socialdistributionproject.herokuapp.com/author/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}/
+  * DELETE: remove a follower
+  * PUT: Add a follower (must be authenticated)
+  * GET: check if follower
+* Example: GET https://socialdistributionproject.herokuapp.com/author/{AUTHOR_ID}/followers/
 ```
       {
           "type": "followers",      
@@ -52,10 +52,10 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
       }
 ```
    
-** FriendRequest
-    - This allows someone to follow you, so you can send them your posts.
-    - Sent to inbox
-    - Example json format:
+## FriendRequest
+* This allows someone to follow you, so you can send them your posts.
+* Sent to inbox
+* Example json format:
 ```
       {
           "type": "Follow",      
@@ -84,18 +84,18 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
       }
 ```
 
-** Post    
-    - URL: /author/{AUTHOR_ID}/posts/{POST_ID}/
-      - GET get the public post
-      - POST update the post (must be authenticated)
-      - DELETE remove the post
-      - PUT create a post with that post_id
-    - Creation URL: /author/{AUTHOR_ID}/posts/
-      - GET get recent posts of author (paginated)
-      - POST create a new post but generate a post_id
-    - Be aware that Posts can be images that need base64 decoding.
-      - posts can also hyperlink to images that are public
-    - Example json Format:
+## Post    
+* URL: /author/{AUTHOR_ID}/posts/{POST_ID}/
+  * GET get the public post
+  * POST update the post (must be authenticated)
+  * DELETE remove the post
+  * PUT create a post with that post_id
+* Creation URL: /author/{AUTHOR_ID}/posts/
+  * GET get recent posts of author (paginated)
+  * POST create a new post but generate a post_id
+* Be aware that Posts can be images that need base64 decoding.
+* posts can also hyperlink to images that are public
+* Example json Format:
 ```
       {
           "type":"post",
@@ -179,14 +179,12 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
       }
 ```
 
-
-
-** Comments
-    - URL: /author/{author_id}/posts/{post_id}/comments/
-      - GET get comments of the post
-      - POST if you post an object of "type":"comment", it will add your comment to the post
-    - paginated
-    - example comment:
+## Comments
+* URL: /author/{author_id}/posts/{post_id}/comments/
+  * GET get comments of the post
+  * POST if you post an object of "type":"comment", it will add your comment to the post
+* paginated
+* example comment:
 ```
       {
           "type":"comment",
@@ -210,16 +208,16 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
       }
 ```
 
-** Likes
-    - You can like posts and comments
-    - Send them to the inbox
-    - URL: /author/{author_id}/inbox/
-      - POST: send a like object to {author_id}
-    - URL: /author/{author_id}/post/{post_id}/likes/
-      - GET a list of likes from other authors on author_id's post post_id
-    - URL: /author/{author_id}/post/{post_id}/comments/{comment_id}/likes/
-      - GET a list of likes from other authors on author_id's post post_id comment comment_id
-    - Example like object:
+## Likes
+* You can like posts and comments
+* Send them to the inbox
+* URL: /author/{author_id}/inbox/
+  * POST: send a like object to {author_id}
+* URL: /author/{author_id}/post/{post_id}/likes/
+  * GET a list of likes from other authors on author_id's post post_id
+* URL: /author/{author_id}/post/{post_id}/comments/{comment_id}/likes/
+  * GET a list of likes from other authors on author_id's post post_id comment comment_id
+* Example like object:
 ```
       {
           "@context": "https://www.w3.org/ns/activitystreams",
@@ -236,12 +234,11 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
           "object":"https://socialdistributionproject.herokuapp.com/author/f20d3g13-58b4-4fad-8f58-892be8d4b438/posts/9fdd8a92-da45-4361-a8d4-beb5edd7dd87/"
      }
 ```
-** Liked
-    - URL: /author/{author_id}/liked/
-      - GET list what public things author_id liked.
-        - It's a list of of likes originating from this author
-    - 7
-    - Example liked object:
+## Liked
+* URL: /author/{author_id}/liked/
+  * GET list what public things author_id liked.
+  * It's a list of of likes originating from this author
+* Example liked object:
 ```
       {
           "type":"liked",
@@ -264,17 +261,17 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
       }
 ```
 
-** Inbox
-    - The inbox is all the new posts from who you follow
-    - URL: /author/{AUTHOR_ID}/inbox/
-      - GET: if authenticated get a list of posts sent to {AUTHOR_ID}
-      - POST: send a post to the author
-        - if the type is "post" then add that post to the author's inbox
-        - if the type is "follow" then add that follow is added to the author's inbox to approve later
-        - if the type is "like" then add that like to the author's inbox
-      - DELETE: clear the inbox
-    - paginated
-    - Example, retrieving an inbox
+## Inbox
+* The inbox is all the new posts from who you follow
+* URL: /author/{AUTHOR_ID}/inbox/
+  * GET: if authenticated get a list of posts sent to {AUTHOR_ID}
+  * POST: send a post to the author
+    * if the type is "post" then add that post to the author's inbox
+    * if the type is "follow" then add that follow is added to the author's inbox to approve later
+    * if the type is "like" then add that like to the author's inbox
+  * DELETE: clear the inbox
+* paginated
+* Example, retrieving an inbox
 ```
       {
           "type":"inbox",
