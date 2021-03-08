@@ -5,20 +5,20 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
       - GET: retrieve their profile
       - POST: update profile
     - Example Format:
-      #+BEGIN_SRC json
-      {
-          "type":"author",
-          # ID of the Author
-          "id":"https://socialdistributionproject.herokuapp.com/author/bc3d3f20-58b4-4fad-8f58-892be8d4b438/",
-          # the home host of the author
-          "host":"socialdistributionproject.herokuapp.com",
-          # the display name of the author
-          "displayName":"Lara Croft",
-          # url to the authors profile
-          "url":"https://socialdistributionproject.herokuapp.com/author/bc3d3f20-58b4-4fad-8f58-892be8d4b438/",
-          # HATEOS url for Github API
-          "github": "http://github.com/laracroft"
-      }
+      `json`
+      `{`
+          `"type":"author",`
+          `# ID of the Author`
+          `"id":"https://socialdistributionproject.herokuapp.com/author/bc3d3f20-58b4-4fad-8f58-892be8d4b438/",`
+          `# the home host of the author`
+          `"host":"socialdistributionproject.herokuapp.com",`
+          `# the display name of the author`
+          `"displayName":"Lara Croft",`
+          `# url to the authors profile`
+          `"url":"https://socialdistributionproject.herokuapp.com/author/bc3d3f20-58b4-4fad-8f58-892be8d4b438/",`
+          `# HATEOS url for Github API`
+          `"github": "http://github.com/laracroft"`
+      `}`
       #+END_SRC
 ** Followers
     - URL: /author/{AUTHOR_ID}/followers/
