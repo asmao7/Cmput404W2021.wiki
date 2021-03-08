@@ -4,22 +4,22 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
     - URL: /author/{AUTHOR_ID}/
       - GET: retrieve their profile
       - POST: update profile
-    - Example Format:
-      `json`
-      `{`
-          `"type":"author",`
-          `# ID of the Author`
-          `"id":"https://socialdistributionproject.herokuapp.com/author/bc3d3f20-58b4-4fad-8f58-892be8d4b438/",`
-          `# the home host of the author`
-          `"host":"socialdistributionproject.herokuapp.com",`
-          `# the display name of the author`
-          `"displayName":"Lara Croft",`
-          `# url to the authors profile`
-          `"url":"https://socialdistributionproject.herokuapp.com/author/bc3d3f20-58b4-4fad-8f58-892be8d4b438/",`
-          `# HATEOS url for Github API`
-          `"github": "http://github.com/laracroft"`
-      `}`
-      #+END_SRC
+    - Example json Format:
+```
+      {
+          "type":"author",
+          # ID of the Author
+          "id":"https://socialdistributionproject.herokuapp.com/author/bc3d3f20-58b4-4fad-8f58-892be8d4b438/",
+          # the home host of the author`
+          "host":"socialdistributionproject.herokuapp.com",
+          # the display name of the author
+          "displayName":"Lara Croft",
+          # url to the authors profile
+          "url":"https://socialdistributionproject.herokuapp.com/author/bc3d3f20-58b4-4fad-8f58-892be8d4b438/",
+          # HATEOS url for Github API
+          "github": "http://github.com/laracroft"
+      }
+```
 ** Followers
     - URL: /author/{AUTHOR_ID}/followers/
       - GET: get a list of authors who are their followers
@@ -28,7 +28,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
       - PUT: Add a follower (must be authenticated)
       - GET check if follower
     - Example: GET https://socialdistributionproject.herokuapp.com/author/{AUTHOR_ID}/followers
-      #+BEGIN_SRC json
+```
       {
           "type": "followers",      
           "items":[
@@ -50,13 +50,13 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
               }
           ]
       }
-      #+END_SRC
+```
    
 ** FriendRequest
     - This allows someone to follow you, so you can send them your posts.
     - Sent to inbox
-    - Example format:
-      #+BEGIN_SRC json
+    - Example json format:
+```
       {
           "type": "Follow",      
           "summary":"Greg wants to follow Lara",
@@ -82,7 +82,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
               "github": "http://github.com/laracroft"
           }
       }
-      #+END_SRC
+```
 
 ** Post    
     - URL: /author/{AUTHOR_ID}/posts/{POST_ID}/
@@ -95,8 +95,8 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
       - POST create a new post but generate a post_id
     - Be aware that Posts can be images that need base64 decoding.
       - posts can also hyperlink to images that are public
-    - Example Format:
-      #+BEGIN_SRC json
+    - Example json Format:
+```
       {
           "type":"post",
           # title of a post
@@ -177,7 +177,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
           "unlisted":false
           # unlisted means it is public if you know the post name -- use this for images, it's so images don't show up in timelines
       }
-      #+END_SRC
+```
 
 
 
@@ -187,7 +187,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
       - POST if you post an object of "type":"comment", it will add your comment to the post
     - paginated
     - example comment:
-      #+BEGIN_SRC json
+```
       {
           "type":"comment",
       	  "author":{
@@ -208,7 +208,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
           # ID of the Comment (UUID)
           "id":"https://socialdistributionproject.herokuapp.com/author/f20d3g13-58b4-4fad-8f58-892be8d4b438/posts/9fdd8a92-da45-4361-a8d4-beb5edd7dd87/comments/defaf956-a88a-4d97-a0c0-6613b168d0a8/",
       }
-      #+END_SRC
+```
 
 ** Likes
     - You can like posts and comments
@@ -220,7 +220,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
     - URL: /author/{author_id}/post/{post_id}/comments/{comment_id}/likes/
       - GET a list of likes from other authors on author_id's post post_id comment comment_id
     - Example like object:
-      #+BEGIN_SRC json
+```
       {
           "@context": "https://www.w3.org/ns/activitystreams",
           "summary": "Lara Croft Likes your post",         
@@ -235,14 +235,14 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
           },
           "object":"https://socialdistributionproject.herokuapp.com/author/f20d3g13-58b4-4fad-8f58-892be8d4b438/posts/9fdd8a92-da45-4361-a8d4-beb5edd7dd87/"
      }
-     #+END_SRC
+```
 ** Liked
     - URL: /author/{author_id}/liked/
       - GET list what public things author_id liked.
         - It's a list of of likes originating from this author
     - 7
     - Example liked object:
-      #+BEGIN_SRC json
+```
       {
           "type":"liked",
           "items":[
@@ -262,7 +262,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
               }
           ]
       }
-      #+END_SRC
+```
 
 ** Inbox
     - The inbox is all the new posts from who you follow
@@ -275,7 +275,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
       - DELETE: clear the inbox
     - paginated
     - Example, retrieving an inbox
-      #+BEGIN_SRC json
+```
       {
           "type":"inbox",
           "author":"http://127.0.0.1:5454/author/c1e3db8ccea4541a0f3d7e5c75feb3fb",
@@ -328,4 +328,4 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
               }
           ]
       }
-      #+END_SRC
+```
