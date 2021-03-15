@@ -23,7 +23,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
 ## Followers
 * URL: /author/{AUTHOR_ID}/followers/
   * GET: get a list of authors who are their followers
-* URL: https://socialdistributionproject.herokuapp.com/author/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}/
+* URL: /author/{AUTHOR_ID}/followers/{FOREIGN_AUTHOR_ID}/
   * DELETE: remove a follower
   * PUT: Add a follower (must be authenticated)
   * GET: check if follower
