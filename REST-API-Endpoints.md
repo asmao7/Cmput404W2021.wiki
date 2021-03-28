@@ -22,7 +22,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
 ```
 * URL: /authors/
   * GET: retrieve all author profiles on the server
-* Must send basic auth associated with a user that has been marked for server permissions
+* Must send basic auth credentials for a user that has been given server permissions
 * Example JSON format:
 ```
       authors:[
@@ -195,7 +195,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
 ```
 * URL: /posts/
   * GET: retrieve all posts on the server (public and private)
-* Must send basic auth associated with a user that has been marked for server permissions
+* Must send basic auth credentials for a user that has been given server permissions
 * Example JSON format:
 ```
       posts:[
