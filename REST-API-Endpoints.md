@@ -4,7 +4,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
 * URL: /author/{AUTHOR_ID}/
   * GET: retrieve their profile
   * POST: update profile
-* Example json Format:
+* Example JSON Format:
 ```
       {
           "type":"author",
@@ -20,6 +20,21 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
           "github": "http://github.com/laracroft"
       }
 ```
+* URL: /authors/
+  * GET: retrieve all author profiles on the server
+* Must send basic auth associated with a user that has been marked for server permissions
+* Example JSON format:
+```
+      authors:[
+          {
+              # an author in JSON
+          },
+          {
+              # another author in JSON
+          }
+      ]
+```
+
 ## Followers
 * URL: /author/{AUTHOR_ID}/followers/
   * GET: get a list of authors who are their followers
@@ -55,7 +70,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
 ## FriendRequest
 * This allows someone to follow you, so you can send them your posts.
 * Sent to inbox
-* Example json format:
+* Example JSON format:
 ```
       {
           "type": "Follow",      
@@ -95,7 +110,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
   * POST create a new post but generate a post_id
 * Be aware that Posts can be images that need base64 decoding.
 * posts can also hyperlink to images that are public
-* Example json Format:
+* Example JSON Format:
 ```
       {
           "type":"post",
@@ -177,6 +192,20 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
           "unlisted":false
           # unlisted means it is public if you know the post name -- use this for images, it's so images don't show up in timelines
       }
+```
+* URL: /posts/
+  * GET: retrieve all posts on the server (public and private)
+* Must send basic auth associated with a user that has been marked for server permissions
+* Example JSON format:
+```
+      posts:[
+          {
+              # a post in JSON
+          },
+          {
+              # another post in JSON
+          }
+      ]
 ```
 
 ## Comments
