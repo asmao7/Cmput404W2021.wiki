@@ -242,9 +242,9 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
 * Send them to the inbox
 * URL: /author/{author_id}/inbox/
   * POST: send a like object to {author_id}
-* URL: /author/{author_id}/post/{post_id}/likes/
+* URL: /author/{author_id}/posts/{post_id}/likes/
   * GET a list of likes from other authors on author_id's post post_id
-* URL: /author/{author_id}/post/{post_id}/comments/{comment_id}/likes/
+* URL: /author/{author_id}/posts/{post_id}/comments/{comment_id}/likes/
   * GET a list of likes from other authors on author_id's post post_id comment comment_id
 * Example like object:
 ```
