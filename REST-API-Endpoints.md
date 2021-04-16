@@ -25,6 +25,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
 * Must send basic auth credentials for a user that has been given server permissions
 * Example JSON format:
 ```
+  {
       authors:[
           {
               # an author in JSON
@@ -33,6 +34,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
               # another author in JSON
           }
       ]
+  }
 ```
 
 ## Followers
@@ -198,6 +200,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
 * Must send basic auth credentials for a user that has been given server permissions
 * Example JSON format:
 ```
+  {
       posts:[
           {
               # a post in JSON
@@ -206,6 +209,7 @@ Adapted From: [https://github.com/abramhindle/CMPUT404-project-socialdistributio
               # another post in JSON
           }
       ]
+  }
 ```
 
 ## Comments
